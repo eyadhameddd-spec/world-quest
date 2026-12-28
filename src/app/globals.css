@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0a0f1e;
+  --color-card: #141a2b;
+  --color-line: #252d45;
+  --color-muted: #97a2bd;
+  --color-blue: #3b82f6;
+  --color-emerald: #10b981;
+  --color-orange: #f59e42;
+}
+
+html { color-scheme: dark; }
+body { background: var(--color-bg); color: #f4f6fb; font-family: "Inter Variable", system-ui, sans-serif; overflow-x: hidden; }
+html[lang="ar"] body { font-family: "Cairo Variable", "Inter Variable", system-ui, sans-serif; }
+
+@layer components {
+  .card { background: var(--color-card); border: 1px solid var(--color-line); border-radius: 1rem; box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); }
+  .card-hover { transition: transform 0.15s, border-color 0.15s; }
+  .card-hover:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--color-blue); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1.25rem; border-radius: 0.75rem; font-weight: 600; cursor: pointer; transition: filter 0.15s, background 0.15s; }
+  .btn:hover { filter: brightness(1.12); }
+  .btn-primary { background: var(--color-blue); color: white; }
+  .btn-ghost { border: 1px solid var(--color-line); background: rgb(255 255 255 / 0.03); }
+  .input { width: 100%; min-height: 2.75rem; border-radius: 0.75rem; border: 1px solid var(--color-line); background: var(--color-card); padding: 0.5rem 0.9rem; }
+  .skeleton { border-radius: 1rem; background: var(--color-card); animation: pulse 1.2s ease-in-out infinite; }
+}
+
+:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; }
+@keyframes pulse { 50% { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
